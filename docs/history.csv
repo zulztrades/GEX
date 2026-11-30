@@ -18,3 +18,4 @@ date,time_et,es_contract,es_price,es_regime,es_flip,es_call_wall,es_put_wall,nq_
 2026-11-24,08:00,ESZ26,7190.75,negative,7422.0,7017.25,7017.25,NQZ26,26376.75,negative,27090.5,28001.0,26353.75,fresh,fresh,
 2026-11-25,08:00,ESZ26,7079.0,negative,,7016.5,7016.5,NQZ26,25506.0,negative,,28001.0,26148.0,fresh,fresh,NQ: call wall is more than 8% from price. Treat it with caution.
 2026-11-27,09:28,ESZ26,7295.75,negative,7385.25,7013.0,7013.0,NQZ26,26624.25,positive,26293.75,25903.25,26053.25,fresh,unknown,"NQ: QQQ options unavailable, levels built from NDX instead."
+2026-11-30,08:00,ESZ26,7340.75,negative,7359.25,7010.75,7010.75,NQZ26,26991.5,positive,26836.75,27135.5,27135.5,fresh,fresh,
