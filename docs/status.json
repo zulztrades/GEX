@@ -1,7 +1,7 @@
 {
- "last_attempt_et": "2026-11-29T19:15:18-05:00",
+ "last_attempt_et": "2026-11-29T19:30:28-05:00",
  "mode": "evening",
- "ok": true,
- "error": null,
+ "ok": false,
+ "error": "ES: every option chain failed: SPX: ^SPX: open interest is mostly blank right now",
  "last_success_et": "2026-11-29T19:15:27-05:00"
 }
