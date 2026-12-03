@@ -20,3 +20,4 @@ date,time_et,es_contract,es_price,es_regime,es_flip,es_call_wall,es_put_wall,nq_
 2026-11-27,09:28,ESZ26,7295.75,negative,7385.25,7013.0,7013.0,NQZ26,26624.25,positive,26293.75,25903.25,26053.25,fresh,unknown,"NQ: QQQ options unavailable, levels built from NDX instead."
 2026-11-30,08:00,ESZ26,7340.75,negative,7359.25,7010.75,7010.75,NQZ26,26991.5,positive,26836.75,27135.5,27135.5,fresh,fresh,
 2026-12-01,10:57,ESZ26,7407.75,positive,7387.5,7006.25,7006.25,NQZ26,27401.0,positive,27205.5,28000.25,26765.0,fresh,fresh,
+2026-12-03,08:14,ESZ26,7332.75,negative,7430.5,7013.5,7013.5,NQZ26,27140.25,negative,27388.25,27980.25,26746.0,fresh,fresh,
