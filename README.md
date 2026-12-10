@@ -4,7 +4,7 @@ A free gamma exposure (GEX) dashboard for ES and NQ futures. It updates itself e
 
 ## How it works
 
-1. GitHub starts `run.py --loop` before each trading window (8:00 AM - 12:15 PM ET weekdays, 7:00 - 9:45 PM ET Sunday to Thursday). It waits for the window, then refreshes every 15 minutes until it closes.
+1. One GitHub run is always on duty with `run.py --loop`. It waits for the next trading window (8:00 AM - 12:15 PM ET weekdays, 7:00 - 9:45 PM ET Sunday to Thursday) and refreshes every 15 minutes inside it. After about 5.5 hours it starts the next run itself, so nothing depends on GitHub's unreliable schedule. A backup schedule every 2 hours restarts the chain if it ever breaks.
 2. Each refresh downloads the delayed SPX and QQQ option chains from Yahoo (CBOE blocked automated access on Nov 19, 2026) and the newest ES/NQ futures price from CNBC or Yahoo. It checks that open interest is new for today and works out the walls, the flip and the regime. The first good morning refresh is saved to `docs/history.csv`.
 3. Each refresh commits the new `docs/data.json`. GitHub Pages serves the `docs/` folder as the website.
 

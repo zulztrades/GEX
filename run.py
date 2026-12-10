@@ -2,8 +2,7 @@
 
     python run.py           normal scheduled run (decides by ET clock whether to do anything)
     python run.py --force   run now regardless of the clock
-    python run.py --check   only print whether there is anything to do (used by the workflow)
-    python run.py --loop    stay on for the whole session and refresh on a timer (used by the workflow)
+    python run.py --loop    stay on for one run's time budget and refresh inside the windows (used by the workflow)
 """
 import csv
 import datetime as dt
@@ -196,14 +195,15 @@ def write_history(data, mode):
         w.writerows(rows)
 
 
-def session_wait(now, cfg):
-    """Minutes until the next update window if it opens soon today, else None."""
-    for key in ("morning_start", "evening_start"):
-        h, m = map(int, cfg["schedule"][key].split(":"))
-        start = now.replace(hour=h, minute=m, second=5, microsecond=0)
-        wait = (start - now).total_seconds() / 60
-        if 0 < wait <= cfg["schedule"]["early_wait_min"] and decide_mode(start, cfg, False) != "skip":
-            return wait
+def next_window_wait(now, cfg):
+    """Minutes until the next update window opens (up to a week ahead), else None."""
+    for day in range(8):
+        d = now.date() + dt.timedelta(days=day)
+        for key in ("morning_start", "evening_start"):
+            h, m = map(int, cfg["schedule"][key].split(":"))
+            start = dt.datetime(d.year, d.month, d.day, h, m, 5, tzinfo=ET)
+            if start > now and decide_mode(start, cfg, False) != "skip":
+                return (start - now).total_seconds() / 60
     return None
 
 
@@ -212,45 +212,42 @@ def publish():
 
 
 def loop(cfg, force):
-    """Refresh until the window closes. Every pass is saved, good or bad, so the page stays honest."""
+    """Stay on for one run's time budget: wait for the next window, refresh every 15 min inside it.
+    The workflow then starts the next run, so there is always one run on duty.
+    Every pass is saved, good or bad, so the page stays honest."""
     sched = cfg["schedule"]
     stop = time.time() + sched["max_session_min"] * 60
     failed = False
     if force:
         failed = update(cfg, True) != 0
         failed = publish() != 0 or failed
-    while time.time() < stop:
+    while True:
+        left = (stop - time.time()) / 60
+        if left < 1:
+            break
         now = dt.datetime.now(ET)
         if decide_mode(now, cfg, False) == "skip":
-            wait = session_wait(now, cfg)
+            wait = next_window_wait(now, cfg)
             if wait is None:
                 break
-            print(f"{now:%H:%M} ET: waiting {wait:.0f} min for the window to open", flush=True)
-            time.sleep(wait * 60)
+            print(f"{now:%a %H:%M} ET: next window in {wait:.0f} min, waiting {min(wait, left):.0f} min", flush=True)
+            time.sleep(min(wait, left) * 60)
             continue
-        elif force:
+        if force:
             force = False  # already updated a moment ago
         else:
             failed = update(cfg, False) != 0
             failed = publish() != 0 or failed
         minutes = sched["retry_min"] if failed else sched["refresh_min"]
         print(f"next refresh in {minutes} min", flush=True)
-        time.sleep(minutes * 60)
+        time.sleep(max(0, min(minutes * 60, stop - time.time())))
+    print("time budget used up, handing over to the next run", flush=True)
     return 1 if failed else 0
 
 
 def main():
     cfg = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
     now = dt.datetime.now(ET)
-    if "--check" in sys.argv:
-        mode = decide_mode(now, cfg, False)
-        if mode == "skip" and session_wait(now, cfg) is not None:
-            mode = "wait"
-        print(mode)
-        if os.environ.get("GITHUB_OUTPUT"):
-            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                f.write(f"mode={mode}\n")
-        return 0
     if "--loop" in sys.argv:
         return loop(cfg, "--force" in sys.argv)
     return update(cfg, "--force" in sys.argv)

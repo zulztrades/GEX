@@ -19,8 +19,7 @@ evening_start = "19:00"    # Globex evening session, Sunday to Thursday
 evening_end = "21:45"
 refresh_min = 15           # minutes between refreshes
 retry_min = 5              # minutes to wait after a failed refresh
-early_wait_min = 80        # a run that GitHub starts this early waits for the window to open
-max_session_min = 335      # one run stays on at most this long (GitHub's limit is 360)
+max_session_min = 335      # one run stays on this long, then starts the next run (GitHub's limit is 360)
 
 # One block per instrument. "chains" are tried in order: the first that works is used.
 # conversion "additive": futures = index level + basis (ES settle - index close, prior day)
