@@ -65,14 +65,16 @@ def get_conversion(key, ch, quote, mode, state, today, warnings):
     session = "evening" if mode == "evening" else "day"
     saved = state.get("conv", {}).get(key)
     if (mode in ("intraday", "evening") and saved and saved["date"] == today
-            and saved["chain"] == ch["name"] and saved.get("session") == session):
+            and saved["chain"] == ch["name"] and saved.get("session") == session
+            and saved.get("contract") == quote["contract"]):
         return saved
     close, close_date = gex.index_close(ch["yahoo_close"], quote["settle_date"])
     if close_date != quote["settle_date"]:
         warnings.append(f"{key}: no {ch['name']} close for {quote['settle_date']}, used {close_date}. Levels can be off by that day's move.")
     value = quote["settle"] - close if ch["conversion"] == "additive" else quote["settle"] / close
     conv = {
-        "date": today, "session": session, "chain": ch["name"], "type": ch["conversion"], "value": value,
+        "date": today, "session": session, "chain": ch["name"], "contract": quote["contract"],
+        "type": ch["conversion"], "value": value,
         "settle": quote["settle"], "settle_date": quote["settle_date"],
         "index_close": close, "close_source": "Yahoo",
     }
@@ -85,7 +87,7 @@ def build_instrument(key, icfg, cfg, now, mode, state, warnings):
     import gex
     calc, today = cfg["calc"], now.date()
 
-    quote = gex.futures_quote(icfg, now)
+    quote = gex.futures_quote(icfg, now, gex.front_contract(icfg["root"], today))
     if quote["age_min"] > 30:
         warnings.append(f"{key}: the newest futures price available is {quote['age_min']:.0f} minutes old.")
 

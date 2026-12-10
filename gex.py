@@ -74,21 +74,34 @@ def yahoo_quote(symbol, now):
     }
 
 
-def futures_quote(icfg, now):
-    """Ask CNBC and Yahoo and keep the newest of each number, because CNBC sometimes serves old
+def futures_quote(icfg, now, want=None):
+    """Price of the contract that has the volume (want, e.g. ESH27 from roll Thursday on).
+    Asks CNBC and Yahoo and keeps the newest of each number, because CNBC sometimes serves old
     cached quotes. CNBC wins ties on settlement (it has the official one)."""
     quotes, errors = [], []
-    try:
-        quotes.append(cnbc_quote(icfg["cnbc_symbol"]))
-    except Exception as e:
-        errors.append(str(e))
-    contract = quotes[0]["contract"] if quotes else None
-    for symbol in ([f"{contract}.CME"] if contract else []) + [icfg["yahoo_symbol"]]:
+    first = icfg["cnbc_symbol"]
+    for symbol in (first, first.replace(".1", ".2")):  # front month, then the next one
         try:
-            quotes.append(yahoo_quote(symbol, now))
-            break
+            q = cnbc_quote(symbol)
         except Exception as e:
             errors.append(str(e))
+            continue
+        if not want or q["contract"] == want:
+            quotes.append(q)
+            break
+    contract = quotes[0]["contract"] if quotes else want
+    try:
+        if not contract:
+            raise RuntimeError("no contract code for Yahoo")
+        quotes.append(yahoo_quote(f"{contract}.CME", now))
+    except Exception as e:
+        errors.append(str(e))
+        if not quotes:  # last resort: Yahoo's continuous ticker, contract unknown
+            try:
+                quotes.append(yahoo_quote(icfg["yahoo_symbol"], now))
+                contract = None
+            except Exception as e2:
+                errors.append(str(e2))
     if not quotes:
         raise RuntimeError("All futures price sources failed: " + " | ".join(errors))
     last = max(quotes, key=lambda q: dt.datetime.fromisoformat(q["time"]))
