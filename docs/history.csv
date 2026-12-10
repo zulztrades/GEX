@@ -22,3 +22,4 @@ date,time_et,es_contract,es_price,es_regime,es_flip,es_call_wall,es_put_wall,nq_
 2026-12-01,10:57,ESZ26,7407.75,positive,7387.5,7006.25,7006.25,NQZ26,27401.0,positive,27205.5,28000.25,26765.0,fresh,fresh,
 2026-12-03,08:14,ESZ26,7332.75,negative,7430.5,7013.5,7013.5,NQZ26,27140.25,negative,27388.25,27980.25,26746.0,fresh,fresh,
 2026-12-04,08:32,ESZ26,7370.25,negative,7429.75,7009.5,7009.5,NQZ26,27189.5,negative,27514.25,27979.0,27156.25,fresh,fresh,
+2026-12-10,09:19,ESZ26,7196.0,negative,7370.75,7006.25,7006.25,NQZ26,26585.75,negative,27054.25,27966.25,26321.25,fresh,fresh,ES: price feed is on ESZ26 but volume rolls to ESH27. Levels are for ESZ26. / NQ: price feed is on NQZ26 but volume rolls to NQH27. Levels are for NQZ26. / Roll week: volume is moving to the next contract. Make sure the levels match the contract on your chart.
