@@ -1823,10 +1823,10 @@
    "chain": "SPX",
    "contract": "ESH27",
    "type": "additive",
-   "value": -24.830078125,
+   "value": 66.2900390625,
    "settle": 6959.75,
    "settle_date": "2026-12-15",
-   "index_close": 6984.580078125,
+   "index_close": 6893.4599609375,
    "close_source": "Yahoo"
   },
   "NQ": {
@@ -1835,10 +1835,10 @@
    "chain": "QQQ",
    "contract": "NQH27",
    "type": "ratio",
-   "value": 41.17798433469601,
+   "value": 41.524346453428265,
    "settle": 26016.25,
    "settle_date": "2026-12-15",
-   "index_close": 631.7999877929688,
+   "index_close": 626.530029296875,
    "close_source": "Yahoo"
   }
  },
