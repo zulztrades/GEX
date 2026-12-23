@@ -31,3 +31,4 @@ date,time_et,es_contract,es_price,es_regime,es_flip,es_call_wall,es_put_wall,nq_
 2026-12-18,08:00,ESH27,7249.25,negative,7417.0,7264.25,7264.25,NQH27,27547.5,positive,27452.75,27776.25,27361.75,fresh,fresh,Roll week: volume is moving to the next contract. Make sure the levels match the contract on your chart.
 2026-12-21,08:00,ESH27,7408.75,positive,7344.5,7070.75,7070.75,NQH27,28225.25,positive,27652.75,28205.25,27998.0,fresh,fresh,
 2026-12-22,08:00,ESH27,7380.0,positive,7365.5,7065.5,7065.5,NQH27,27787.75,negative,27889.25,27845.5,27845.5,fresh,fresh,
+2026-12-23,08:00,ESH27,7396.25,positive,7343.0,7434.25,7034.25,NQH27,27823.5,positive,27393.0,27897.0,27691.75,fresh,fresh,"ES: no SPX close for 2026-12-22, used 2026-12-21. Levels can be off by that day's move. / NQ: no QQQ close for 2026-12-22, used 2026-12-21. Levels can be off by that day's move."
