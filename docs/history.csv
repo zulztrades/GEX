@@ -36,3 +36,4 @@ date,time_et,es_contract,es_price,es_regime,es_flip,es_call_wall,es_put_wall,nq_
 2026-12-28,08:00,ESH27,7448.75,positive,7407.5,7463.25,7463.25,NQH27,27980.5,negative,27999.75,28237.5,27822.25,fresh,fresh,
 2026-12-29,08:00,ESH27,7476.5,positive,7415.25,7461.25,7061.25,NQH27,28116.5,positive,28003.75,28240.0,28032.25,fresh,fresh,
 2026-12-30,08:00,ESH27,7470.0,positive,7422.5,7461.5,7461.5,NQH27,28191.25,positive,27867.75,28240.0,28032.5,fresh,fresh,
+2026-12-31,08:00,ESH27,7348.0,negative,7416.5,7060.0,7360.0,NQH27,27613.5,negative,27804.25,27834.5,27627.0,fresh,fresh,
